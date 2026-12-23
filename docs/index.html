@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hunter Preston, Unreal portfolio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Unreal Engine gameplay systems and tools by Hunter Preston: enemy AI, abilities, first-person feel and level tools you can try in the browser.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head><body>
+<header class="band top"><a class="me" href="#top">Hunter Preston</a>
+<nav class="scroll" aria-label="Sections"><a href="#gameplay">Gameplay</a><a href="#ai">Enemy AI</a><a href="#abilities">Abilities</a><a href="#fps">First person</a><a href="#panels">Panels</a><a href="#arenas">Arena generator</a><a href="#designer-section">Map designer</a><a href="#coursewalk">Course Walk 3D</a></nav></header>
+
+<main id="top">
+<section id="ai" class="band hero"><div class="wrap split">
+<div class="text"><h1>Unreal gameplay systems you can try</h1>
+<p>I build enemy AI, player abilities and first-person feel in Unreal Engine 5 and C++. This is a browser version of my enemy AI: drag yourself around and watch the enemies pick their spots and take turns.</p>
+<div class="controls">
+<label class="range">Enemies <output id="aiCountOut">6</output><input id="aiCount" type="range" min="1" max="10" value="6"></label>
+<label class="check"><input id="aiLimit" type="checkbox" checked><span>Limit how many attack at once</span></label>
+<label class="check"><input id="aiExclusive" type="checkbox" checked><span>Keep enemies off each other’s spots</span></label>
+<label class="check"><input id="aiPoints" type="checkbox" checked><span>Show the spots the picked enemy scored</span></label>
+<button id="aiSwap" type="button">Swap places with the picked enemy</button></div></div>
+<div class="stage"><canvas id="aiCanvas" tabindex="0" role="img" aria-label="Live demo seen from above. Enemies move around the player. Drag the player, or use the arrow keys."></canvas>
+<p class="live"><b id="aiBudget"></b><span id="aiWhy"></span></p>
+<p class="small">Circles shoot, diamonds fight up close. Green dots are scored spots (bigger is better) and red crosses are taken. Tap an enemy to pick it. The scoring and attack limits are ported from the C++ below; walking and shooting are simplified.</p></div>
+</div></section>
+
+<section id="gameplay" class="band tint"><div class="wrap">
+<h2>The game in Unreal</h2>
+<p>47 seconds from my first-person prototype, with sound: humanoid enemies, abilities and gun feel. The systems are my work; much of the art comes from licensed asset packs.</p>
+<div class="stage reel"><video controls playsinline preload="none" width="1280" height="602" poster="media/gameplay.jpg" src="media/gameplay.mp4" aria-label="Gameplay video: fights with humanoid enemies, the Swap and Pulse abilities, the ability menu, and shooting"></video></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div class="text"><h2>Humanoid enemy AI</h2>
+<p>Every enemy scores about 50 points around its target for range, a clear shot, flanking, cover, spacing and cutting off the way out. It checks that the best ones can be reached, then claims one.</p>
+<p>A shared attack budget decides who may press the player: by default two shooters and one melee attacker. The rest keep moving instead of queueing.</p>
+<p>A test bot plays fights on its own and records the numbers, so I can compare balance changes. The system is about 22,700 lines of C++ on top of the animation base from Epic’s Lyra sample.</p></div>
+<div class="code" data-files="humanoid-ai/FindPosition.cpp,humanoid-ai/AttackBudget.cpp"></div>
+</div></section>
+
+<section id="abilities" class="band tint"><div class="wrap">
+<h2>Player ability system</h2>
+<p class="lead">Three classes, 28 class abilities, all read from one table that also feeds the HUD, the shop and the class cards. Moving an ability to another class is a one-line change.</p>
+<div id="classes" class="classes"></div>
+<div class="two gap"><div class="text"><h3>Two tricky parts</h3>
+<p><b>Swap</b> trades places with the enemy you aim at. It has to pick the right target, find room for two different body sizes, cancel the enemy’s lunge and point the camera at its head. Try it in the demo at the top.</p>
+<p><b>Temporary boosts</b> change values that weapons and perks also write. If something else changes a value mid-boost, that becomes the new base, so ending the boost gives back the right number.</p></div>
+<div class="code" data-files="player-abilities/Swap.cpp,player-abilities/TemporaryBoosts.cpp"></div></div>
+</div></section>
+
+<section id="fps" class="band"><div class="wrap">
+<div class="two fire"><div class="text"><h2>First-person player</h2>
+<p>Recoil is a spring that takes a kick per shot, so rapid fire stacks and settles without restarting an animation. It moves in steps of 1/240 second or less, so a gun feels the same at 40 fps and at 140.</p>
+<div class="controls"><button id="rcFire" class="main" type="button">Hold to fire</button>
+<label class="range">Kick <output id="rcKickOut"></output><input id="rcKick" type="range" min="0.3" max="2" step="0.1" value="1"></label>
+<label class="range">Time to peak <output id="rcPeakOut"></output><input id="rcPeak" type="range" min="20" max="140" step="5" value="45"></label>
+<label class="range">Fire rate <output id="rcRateOut"></output><input id="rcRate" type="range" min="120" max="900" step="20" value="480"></label></div></div>
+<div class="stage"><canvas id="rcCanvas" role="img" aria-label="A block-out pistol kicks when you fire, beside a live graph of its recoil"></canvas></div></div>
+<div class="two gap"><div class="text"><h3>Speed you can feel</h3><p>Field of view, head bob, camera roll, landing dip and wind all follow how fast the player is really moving, not which key is held.</p></div>
+<div class="code" data-files="fps-player/RecoilSprings.cpp,fps-player/SpeedFeel.cpp"></div></div>
+</div></section>
+
+<section id="panels" class="band tint"><div class="wrap">
+<h2>Panels for tuning while the game runs</h2>
+<div class="panels">
+<article><h3>Enemy AI panel</h3><p>Made for my earlier Blueprint enemies. Pick one and it says in plain words why it is, or isn’t, attacking: every score, and what blocks each attack.</p>
+<div class="code" data-files="enemy-ai-panel/OpportunityScore.cpp"></div></article>
+<article><h3>Weapon motion panel</h3><p>Sway, bob, recoil and aim settings for each gun, changed live and saved per weapon. Rows are built from a field table, so a new setting is one line.</p>
+<div class="code" data-files="motion-panel/MotionPanel.cpp"></div></article></div>
+</div></section>
+
+<section id="arenas" class="band"><div class="wrap">
+<h2>Arena generator</h2>
+<p class="lead">An earlier level tool, in plain Python. The same settings and seed always give the same map, and every map is walked by a checker before it is accepted. This is the real code, running in your browser.</p>
+<div class="gen"><div class="controls">
+<div class="chips" role="group" aria-label="Ready-made layouts"><button type="button" data-sample="street">Street</button><button type="button" data-sample="corporate">Corporate</button><button type="button" data-sample="industrial">Industrial</button><button type="button" data-sample="void">Void</button></div>
+<div class="pair"><label>Theme<select id="gen-theme"><option value="street">Street</option><option value="corporate">Corporate</option><option value="industrial">Industrial</option><option value="ruins">Ruins</option><option value="biotech">Biotech</option><option value="void">Void</option></select></label>
+<label>Layout<select id="gen-archetype"><option value="auto">Pick for me</option><option value="spire">Spire</option><option value="lattice">Lattice</option><option value="underbelly">Underbelly</option><option value="shattered">Shattered</option><option value="core">Core</option><option value="slums">Slums</option><option value="lab">Lab</option><option value="void">Void</option><option value="gauntlet">Gauntlet</option></select></label>
+<label>Size<select id="gen-size"><option value="small">Small 88 m</option><option value="medium">Medium 120 m</option><option value="large">Large 152 m</option><option value="huge">Huge 184 m</option></select></label>
+<label>Seed<input id="gen-seed" type="number" min="1" max="999999" value="12"></label></div>
+<label class="range">Complexity <output data-for="gen-complexity"></output><input id="gen-complexity" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+<label class="range">Height <output data-for="gen-verticality"></output><input id="gen-verticality" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+<label class="range">Openness <output data-for="gen-openness"></output><input id="gen-openness" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+<label class="range">Cover <output data-for="gen-cover_density"></output><input id="gen-cover_density" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+<div class="pair"><button id="gen-go" class="main" type="button">Generate</button><button id="gen-next" type="button">New seed</button></div>
+<p class="small">The first run downloads Python, up to 14 MB.</p></div>
+<div class="stage"><div class="bar"><div class="chips"><button id="gen-mode3d" type="button" aria-pressed="true">3D</button><button id="gen-modeplan" type="button" aria-pressed="false">Plan</button></div><label class="inline">Floors <select id="gen-floors"><option value="all">All</option><option value="ground">Ground only</option></select></label><button id="gen-copy" type="button">Copy layout</button></div>
+<div id="gen-view"><canvas id="gen-three" role="img" aria-label="The generated arena in 3D. Drag to turn it."></canvas><canvas id="gen-plan" role="img" aria-label="Plan of the generated arena" hidden></canvas></div>
+<p class="live"><span id="gen-status" aria-live="polite">Loading a layout…</span></p><div id="gen-facts" class="facts"></div></div></div>
+</div></section>
+
+<section id="designer-section" class="band tint"><div class="wrap">
+<h2>Map designer</h2>
+<p class="lead">Draw a floor plan by hand. Walls and stairs snap together, and Python checks that the start still connects to the exit and nothing overlaps. In Unreal, a finished plan becomes an editable 3D level.</p>
+<div id="map-designer"><div class="stage"><div id="map-tools" class="chips scroll" role="group" aria-label="Drawing tools"></div>
+<div class="bar"><b id="map-toolName">Select / move</b><div class="chips"><button id="map-undo" type="button">Undo</button><button id="map-redo" type="button">Redo</button><button id="map-fit" type="button">Fit</button></div></div>
+<div class="board"><canvas id="map-canvas" tabindex="0" aria-label="Floor plan drawing area. Shortcuts: R rotates, Delete erases, F fits, Control Z undoes."></canvas><div id="map-stairHint" hidden></div></div>
+<p class="small"><span id="map-coordinates">0, 0 m</span>. Touch: one finger draws or moves, two fingers move and zoom the map. Mouse: right-drag moves the map, the wheel zooms after a click, R rotates, Delete erases.</p></div>
+<div class="controls side"><div><h3>Check <span id="map-badge">Loading</span></h3><div id="map-issues" aria-live="polite"></div><button id="map-validate" type="button" class="main">Join walls and check</button><p id="map-status" class="small" aria-live="polite"></p></div>
+<div><h3>Selected part</h3><p id="map-empty" class="small"></p>
+<div id="map-properties" hidden><label>Name<input id="map-id" maxlength="48"></label><div class="pair"><label>X, m<input id="map-x" type="number" step=".25"></label><label>Y, m<input id="map-y" type="number" step=".25"></label><label><span id="map-elevationLabel">Elevation m</span><input id="map-z" type="number" step=".2"></label><label>Rotation, °<input id="map-rotation" type="number" step="15"></label><label>Width, m<input id="map-width" type="number" step=".25" min=".1"></label><label>Depth, m<input id="map-depth" type="number" step=".25" min=".1"></label></div><label>Height or rise, m<input id="map-height" type="number" step=".2" min="0"></label>
+<div id="map-stairProperties" hidden><label>Top elevation, m<input id="map-stairTop" type="number" step=".2"></label><label>Connect top to<select id="map-stairLanding"></select></label><button id="map-fitStair" type="button">Fit to nearest landing</button><p id="map-stairInfo" class="small"></p></div></div>
+<div id="map-partActions" class="pair" hidden><button id="map-duplicate" type="button">Duplicate</button><button id="map-delete" type="button">Delete</button></div></div>
+<details><summary>Design, snapping and saving</summary><label>Name<input id="map-name" maxlength="48"></label><div class="pair"><label>Width, m<input id="map-mapWidth" type="number" min="8" max="128"></label><label>Depth, m<input id="map-mapDepth" type="number" min="8" max="128"></label><label>Grid, m<select id="map-grid"><option>.25</option><option selected>.5</option><option>1</option><option>2</option><option>4</option></select></label><label>Level, m<input id="map-level" type="number" step=".2" value="0"></label></div>
+<label class="check"><input id="map-autoFloor" type="checkbox" checked><span>Ground floor across the map</span></label><label class="check"><input id="map-joints" type="checkbox" checked><span>Snap joints and edges</span></label><label class="check"><input id="map-stairSnap" type="checkbox" checked><span>Snap stairs to landings</span></label>
+<div class="pair"><button id="map-new" type="button">New</button><button id="map-example" type="button">Example</button></div><label>Saved in this browser<select id="map-saved"></select></label><div class="pair"><button id="map-save" type="button">Save</button><button id="map-load" type="button">Load</button></div>
+<label>Design as text<textarea id="map-json" rows="4" spellcheck="false"></textarea></label><div class="pair"><button id="map-copy" type="button">Copy design</button><button id="map-paste" type="button">Load this text</button></div></details></div></div>
+</div></section>
+
+<section id="coursewalk" class="band"><div class="wrap two">
+<div class="text"><h2>Course Walk 3D</h2><p>A web app that turns a horse show course into something riders can walk in 3D before they ride it. Built with JavaScript, three.js and Cloudflare Workers, and it works offline at the showground.</p><p>It is in private preview at <a href="https://coursewalk3d.com">coursewalk3d.com</a>. For access, <a href="mailto:hunternpreston@gmail.com">email me</a>.</p></div>
+<div class="stage"><video controls muted loop playsinline preload="metadata" poster="media/walk-preview.jpg" src="media/walk-preview.mp4"></video></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap"><h2>Available for short contract work</h2>
+<p>The Unreal work here comes from a solo first-person prototype in progress. I take on Unreal gameplay and tools, testing and bug reproduction, and reviewing AI-written code. Remote, from Kentucky.</p>
+<p class="mail"><a href="mailto:hunternpreston@gmail.com">hunternpreston@gmail.com</a></p>
+<p class="small">Made with the help of AI coding tools; I designed, directed and tested the systems shown here. The enemy animation base is from Epic’s Lyra sample. This page uses three.js (MIT) and Pyodide (MPL 2.0). Unreal Engine is a trademark of Epic Games.</p></div></footer>
+<script type="module" src="js/main.js"></script>
+</body></html>

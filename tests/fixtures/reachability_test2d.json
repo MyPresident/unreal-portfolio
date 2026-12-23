@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "name": "test2d",
+  "width": 55.0,
+  "depth": 55.0,
+  "auto_floor": true,
+  "items": [
+    {
+      "id": "spawn_1",
+      "type": "spawn",
+      "x": 0.5,
+      "y": 8.0,
+      "z": 0.0,
+      "width": 1.0,
+      "depth": 1.0,
+      "height": 0.0,
+      "rotation": 0.0
+    },
+    {
+      "id": "platform_1",
+      "type": "platform",
+      "x": 28.0,
+      "y": 28.5,
+      "z": 4.0,
+      "width": 14.85,
+      "depth": 15.0,
+      "height": 4.0,
+      "rotation": 0.0
+    },
+    {
+      "id": "stairs_1",
+      "type": "stairs",
+      "x": 28.5,
+      "y": 14.0,
+      "z": 0.0,
+      "width": 3.0,
+      "depth": 14.0,
+      "height": 4.0,
+      "rotation": 0.0
+    },
+    {
+      "id": "platform_2",
+      "type": "platform",
+      "x": 4.5,
+      "y": 49.0,
+      "z": 2.0,
+      "width": 9.0,
+      "depth": 11.35,
+      "height": 0.25,
+      "rotation": 0.0
+    },
+    {
+      "id": "platform_3",
+      "type": "platform",
+      "x": 4.5,
+      "y": 31.5,
+      "z": 1.0,
+      "width": 9.0,
+      "depth": 23.5,
+      "height": 0.25,
+      "rotation": 0.0
+    },
+    {
+      "id": "platform_4",
+      "type": "platform",
+      "x": 27.5,
+      "y": 49.0,
+      "z": 1.0,
+      "width": 37.0,
+      "depth": 11.5,
+      "height": 0.25,
+      "rotation": 0.0
+    },
+    {
+      "id": "platform_5",
+      "type": "platform",
+      "x": 50.5,
+      "y": 49.0,
+      "z": 2.0,
+      "width": 9.0,
+      "depth": 11.5,
+      "height": 0.25,
+      "rotation": 0.0
+    },
+    {
+      "id": "platform_6",
+      "type": "platform",
+      "x": 50.5,
+      "y": 31.5,
+      "z": 1.0,
+      "width": 9.0,
+      "depth": 23.25,
+      "height": 0.25,
+      "rotation": 0.0
+    },
+    {
+      "id": "stairs_3",
+      "type": "stairs",
+      "x": 28.0,
+      "y": 42.875,
+      "z": 0.5,
+      "width": 20.0,
+      "depth": 0.75,
+      "height": 0.5,
+      "rotation": 0.0
+    },
+    {
+      "id": "stairs_2",
+      "type": "stairs",
+      "x": 3.93867,
+      "y": 19.25,
+      "z": 0.5,
+      "width": 3.0,
+      "depth": 1.0,
+      "height": 0.5,
+      "rotation": 0.0
+    },
+    {
+      "id": "stairs_4",
+      "type": "stairs",
+      "x": 51.16748,
+      "y": 19.375,
+      "z": 0.5,
+      "width": 3.0,
+      "depth": 1.0,
+      "height": 0.5,
+      "rotation": 0.0
+    },
+    {
+      "id": "stairs_5",
+      "type": "stairs",
+      "x": 50.69234,
+      "y": 42.25,
+      "z": 1.0,
+      "width": 3.0,
+      "depth": 2.0,
+      "height": 1.0,
+      "rotation": 0.0
+    },
+    {
+      "id": "stairs_6",
+      "type": "stairs",
+      "x": 4.03371,
+      "y": 42.325,
+      "z": 1.0,
+      "width": 3.0,
+      "depth": 2.0,
+      "height": 1.0,
+      "rotation": 0.0
+    },
+    {
+      "id": "stairs_7",
+      "type": "stairs",
+      "x": 10.0,
+      "y": 49.7084,
+      "z": 1.0,
+      "width": 3.0,
+      "depth": 2.0,
+      "height": 1.0,
+      "rotation": 90.0
+    },
+    {
+      "id": "building_1",
+      "type": "building",
+      "x": 4.5,
+      "y": 49.25,
+      "z": 2.0,
+      "width": 3.0,
+      "depth": 2.5,
+      "height": 12.0,
+      "rotation": 0.0
+    },
+    {
+      "id": "building_2",
+      "type": "building",
+      "x": 51.0,
+      "y": 49.5,
+      "z": 2.0,
+      "width": 3.5,
+      "depth": 3.0,
+      "height": 12.0,
+      "rotation": 0.0
+    },
+    {
+      "id": "cover_1",
+      "type": "cover",
+      "x": 21.5,
+      "y": 29.0,
+      "z": 4.0,
+      "width": 1.0,
+      "depth": 12.5,
+      "height": 1.2,
+      "rotation": 0.0
+    },
+    {
+      "id": "cover_2",
+      "type": "cover",
+      "x": 34.5,
+      "y": 28.75,
+      "z": 4.0,
+      "width": 1.0,
+      "depth": 12.5,
+      "height": 1.2,
+      "rotation": 0.0
+    },
+    {
+      "id": "stairs_8",
+      "type": "stairs",
+      "x": 44.5,
+      "y": 49.0,
+      "z": 1.0,
+      "width": 3.0,
+      "depth": 3.0,
+      "height": 1.0,
+      "rotation": 270.0
+    },
+    {
+      "id": "exit_1",
+      "type": "exit",
+      "x": 26.5,
+      "y": 54.5,
+      "z": 1.0,
+      "width": 1.0,
+      "depth": 1.0,
+      "height": 0.0,
+      "rotation": 0.0
+    },
+    {
+      "id": "wall_1",
+      "type": "wall",
+      "x": 5.75,
+      "y": 11.0,
+      "z": 0.0,
+      "width": 11.5,
+      "depth": 0.3,
+      "height": 4.0,
+      "rotation": 0.0
+    },
+    {
+      "id": "wall_2",
+      "type": "wall",
+      "x": 6.0,
+      "y": 6.5,
+      "z": 0.0,
+      "width": 12.0,
+      "depth": 0.3,
+      "height": 4.0,
+      "rotation": 0.0
+    },
+    {
+      "id": "wall_3",
+      "type": "wall",
+      "x": 23.5,
+      "y": 53.75,
+      "z": 1.0,
+      "width": 2.5,
+      "depth": 0.3,
+      "height": 4.0,
+      "rotation": 270.0
+    },
+    {
+      "id": "wall_4",
+      "type": "wall",
+      "x": 32.5,
+      "y": 53.75,
+      "z": 1.0,
+      "width": 2.5,
+      "depth": 0.3,
+      "height": 4.0,
+      "rotation": 270.0
+    }
+  ]
+}
